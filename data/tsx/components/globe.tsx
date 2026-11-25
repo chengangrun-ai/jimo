@@ -128,7 +128,7 @@ let u = new Map(),
           }
           R.current = null;
         }
-        if (j.current) for (; j.current.firstChild;) j.current.removeChild(j.current.firstChild);
+        if (j.current) j.current.replaceChildren();
         N.current = !1;
       }, []);
     return ((0, React.useEffect)(() => {

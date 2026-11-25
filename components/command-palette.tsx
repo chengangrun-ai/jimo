@@ -82,7 +82,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             value={q}
             onChange={e => setQ(e.target.value)}
             onKeyDown={e => {
-              if (e.key === 'Enter' && results[active]) {
+              if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && results[active]) {
                 window.location.href = results[active].href;
               }
             }}

@@ -1712,7 +1712,7 @@ let re = (...e) => e.filter(Boolean).join(" "),
           let a = e.trim().toLowerCase(),
             t = au.filter(e => (r === ab[0] || e.region === r) && (!a || e.name.toLowerCase().includes(a) || e.role.toLowerCase().includes(a))),
             n = i.asc ? 1 : -1;
-          return [...t].sort((e, a) => "name" === i.key ? e.name.localeCompare(a.name) * n : (e[i.key] - a[i.key]) * n);
+          return t.toSorted((e, a) => "name" === i.key ? e.name.localeCompare(a.name) * n : (e[i.key] - a[i.key]) * n);
         }, [e, r, i]);
       (0, React.useEffect)(() => u(), [b, c, u]);
       let h = au.filter(e => "healthy" !== e.state).length,
@@ -1786,7 +1786,7 @@ let re = (...e) => e.filter(Boolean).join(" "),
         p = b.shape.reduce((e, a) => e + a, 0),
         m = (0, React.useMemo)(() => {
           let e = i.asc ? 1 : -1;
-          return [...aE].sort((a, r) => (a[i.key] - r[i.key]) * e);
+          return aE.toSorted((a, r) => (a[i.key] - r[i.key]) * e);
         }, [i]),
         k = [{
           label: "p50",

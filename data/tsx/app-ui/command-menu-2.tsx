@@ -1132,7 +1132,7 @@ let e5 = {
         [N, S] = (0, React.useState)("invite"),
         [D, A] = (0, React.useState)(""),
         [C, R] = (0, React.useState)(0),
-        [z, $] = (0, React.useState)(() => JSON.parse(JSON.stringify(eA))),
+        [z, $] = (0, React.useState)(() => structuredClone(eA)),
         E = `${e}-listbox`,
         T = eD.find(e => e.id === N) ?? eD[0],
         L = z[N] ?? {},

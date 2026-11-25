@@ -3860,7 +3860,7 @@ let t_ = [{
         })),
         $ = (0, React.useMemo)(() => {
           let a = M.filter(a => T(a, e));
-          return "low" === r ? [...a].sort((e, a) => e.price - a.price) : "high" === r ? [...a].sort((e, a) => a.price - e.price) : "name" === r ? [...a].sort((e, a) => e.name.localeCompare(a.name)) : a;
+          return "low" === r ? a.toSorted((e, a) => e.price - a.price) : "high" === r ? a.toSorted((e, a) => a.price - e.price) : "name" === r ? a.toSorted((e, a) => e.name.localeCompare(a.name)) : a;
         }, [e, r]),
         q = (a, r) => M.filter(t => T(t, e, a) && t[a] === r).length,
         I = 0 !== e.price[0] || 100 !== e.price[1],
@@ -4331,7 +4331,7 @@ let t_ = [{
       }, [x]);
       let N = (0, React.useMemo)(() => {
           let a = aY.filter(a => a1(a, e));
-          return "comp-high" === r ? [...a].sort((e, a) => a.comp - e.comp) : "comp-low" === r ? [...a].sort((e, a) => e.comp - a.comp) : "name" === r ? [...a].sort((e, a) => e.name.localeCompare(a.name)) : [...a].sort((a, r) => {
+          return "comp-high" === r ? a.toSorted((e, a) => a.comp - e.comp) : "comp-low" === r ? a.toSorted((e, a) => e.comp - a.comp) : "name" === r ? a.toSorted((e, a) => e.name.localeCompare(a.name)) : a.toSorted((a, r) => {
             let t = a.skills.filter(a => e.skills.includes(a)).length,
               l = r.skills.filter(a => e.skills.includes(a)).length;
             return l !== t ? l - t : r.comp - a.comp;
@@ -4426,7 +4426,7 @@ let t_ = [{
         })),
         _ = (0, React.useMemo)(() => {
           let a = rg.filter(a => rj(a, e));
-          return "name" === r ? [...a].sort((e, a) => e.name.localeCompare(a.name)) : "large" === r ? [...a].sort((e, a) => a.sizeKb - e.sizeKb) : "small" === r ? [...a].sort((e, a) => e.sizeKb - a.sizeKb) : [...a].sort((e, a) => e.updatedDays - a.updatedDays);
+          return "name" === r ? a.toSorted((e, a) => e.name.localeCompare(a.name)) : "large" === r ? a.toSorted((e, a) => a.sizeKb - e.sizeKb) : "small" === r ? a.toSorted((e, a) => e.sizeKb - a.sizeKb) : a.toSorted((e, a) => e.updatedDays - a.updatedDays);
         }, [e, r]),
         b = ["type", "orientation", "tag", "updated"].flatMap(a => e[a].map(e => ({
           key: `${a}:${e}`,
@@ -4456,7 +4456,7 @@ let t_ = [{
         [b, u] = (0, React.useState)(!1),
         x = (0, React.useMemo)(() => {
           let a = rU.filter(a => r0(a, e));
-          return "fastest" === r ? [...a].sort((e, a) => e.duration - a.duration) : "earliest" === r ? [...a].sort((e, a) => e.depart - a.depart) : [...a].sort((e, a) => e.price - a.price);
+          return "fastest" === r ? a.toSorted((e, a) => e.duration - a.duration) : "earliest" === r ? a.toSorted((e, a) => e.depart - a.depart) : a.toSorted((e, a) => e.price - a.price);
         }, [e, r]),
         p = rU.filter(a => r0(a, e, "carryOn") && a.carryOn).length,
         h = e => a(a => ({

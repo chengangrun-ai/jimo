@@ -40,7 +40,7 @@ let n = {
         ...l,
         ...h
       },
-      M = [...(i && d ? d : s)].sort(([, r], [, o]) => {
+      M = (i && d ? d : s).toSorted(([, r], [, o]) => {
         let e = void 0 !== r.opacity;
         return void 0 !== o.opacity ? 1 : e ? -1 : 0;
       }).map(([o, e]) => {

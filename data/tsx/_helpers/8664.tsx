@@ -635,7 +635,7 @@ class ei {
     }, {});
   }
   static cloneDeep(e) {
-    return JSON.parse(JSON.stringify(e));
+    return structuredClone(e);
   }
   onJoin(e) {
     this.caller.onJoin = e;
@@ -858,12 +858,10 @@ class en {
     this.pushBuffer.forEach(e => e.destroy()), this.pushBuffer = [], this.rejoinTimer.reset(), this.joinPush.destroy(), this.state = w.closed, this.bindings = {};
   }
   async _fetchWithTimeout(e, t, r) {
-    let s = new AbortController(),
-      i = setTimeout(() => s.abort(), r),
-      n = await this.socket.fetch(e, Object.assign(Object.assign({}, t), {
-        signal: s.signal
+    let n = await this.socket.fetch(e, Object.assign(Object.assign({}, t), {
+        signal: AbortSignal.timeout(r)
       }));
-    return clearTimeout(i), n;
+    return n;
   }
   _push(e, t, r = this.timeout) {
     if (!this.joinedOnce) throw `tried to push '${e}' to '${this.topic}' before joining. Use channel.subscribe() before pushing events`;
@@ -2887,7 +2885,7 @@ function tC() {
   });
 }
 function t$(e) {
-  return JSON.parse(JSON.stringify(e));
+  return structuredClone(e);
 }
 let tx = e => e.msg || e.message || e.error_description || e.error || JSON.stringify(e),
   tU = [502, 503, 504];

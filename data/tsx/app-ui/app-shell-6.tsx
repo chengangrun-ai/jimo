@@ -4418,7 +4418,7 @@ let n9 = {
         I = (0, React.useMemo)(() => {
           let a = nd.filter(nb(e).match),
             r = F ? a.filter(e => `${e.id} ${e.customer} ${e.service} ${e.technician ?? ""}`.toLowerCase().includes(F)) : a;
-          return "customer" === c ? [...r].sort((e, a) => e.customer.localeCompare(a.customer)) : r;
+          return "customer" === c ? r.toSorted((e, a) => e.customer.localeCompare(a.customer)) : r;
         }, [e, c, F]),
         L = O.today,
         P = L - O.unassigned;

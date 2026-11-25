@@ -1371,7 +1371,7 @@ let e4 = (...e) => e.filter(Boolean).join(" "),
                       top: (e - 8) * 56
                     }} className={eE(e$, "pointer-events-none absolute inset-x-0")} />)}{10 === e && <div aria-hidden="true" style={{
                       top: 131.59999999999997
-                    }} className={eE(eD, "pointer-events-none absolute inset-x-0 z-[3] flex -translate-y-1/2 items-center")}><span className="size-1.5 shrink-0 bg-current" /><span className="h-px flex-1 bg-current" /></div>}{(a = [...b.filter(r => r.date === e)].sort((e, r) => e.from - r.from || r.duration - e.duration), l = [], o = [], n = -1 / 0, i = () => {
+                    }} className={eE(eD, "pointer-events-none absolute inset-x-0 z-[3] flex -translate-y-1/2 items-center")}><span className="size-1.5 shrink-0 bg-current" /><span className="h-px flex-1 bg-current" /></div>}{(a = b.filter(r => r.date === e).toSorted((e, r) => e.from - r.from || r.duration - e.duration), l = [], o = [], n = -1 / 0, i = () => {
                       if (!o.length) return;
                       let e = [];
                       o.map(r => {

@@ -60,7 +60,7 @@ class y extends __mod_85365.q {
     });
     "mirror" === r && (this.mirroredGenerator = h({
       ...t,
-      keyframes: [...o].reverse(),
+      keyframes: o.toReversed(),
       velocity: -a
     })), null === u.calculatedDuration && (u.calculatedDuration = (0, __mod_98083.t)(u));
     let {

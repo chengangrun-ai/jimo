@@ -497,7 +497,7 @@ let eg = (...e) => e.filter(Boolean).join(" "),
     },
     "ai-usage-2": function () {
       let [e, a] = (0, React.useState)("cost"),
-        r = (0, React.useMemo)(() => [...A].sort((a, r) => L(r, e) - L(a, e)), [e]),
+        r = (0, React.useMemo)(() => A.toSorted((a, r) => L(r, e) - L(a, e)), [e]),
         n = r.reduce((e, a) => e + a.cost, 0),
         o = L(r[0], e),
         i = M.map(e => e.key);

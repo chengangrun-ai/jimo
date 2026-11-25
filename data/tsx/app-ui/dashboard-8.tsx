@@ -2860,7 +2860,7 @@ let n_ = {
           let e = a.trim().toLowerCase(),
             r = aF.filter(a => "" === e || a.name.toLowerCase().includes(e) || a.owner.toLowerCase().includes(e) || a.host.toLowerCase().includes(e)),
             t = x ? 1 : -1;
-          return [...r].sort((e, a) => "progress" === i ? (e.done / e.total - a.done / a.total) * t : "window" === i ? (e.window - a.window) * t : "stage" === i ? (aU[e.stage] - aU[a.stage]) * t : e.name.localeCompare(a.name) * t);
+          return r.toSorted((e, a) => "progress" === i ? (e.done / e.total - a.done / a.total) * t : "window" === i ? (e.window - a.window) * t : "stage" === i ? (aU[e.stage] - aU[a.stage]) * t : e.name.localeCompare(a.name) * t);
         }, [a, i, x]),
         j = (e, a, r) => <th scope="col" aria-sort={i === e ? x ? "ascending" : "descending" : void 0} className={aw(aW, r)}><button type="button" onClick={() => {
             i === e ? _(e => !e) : (d(e), _(!0));

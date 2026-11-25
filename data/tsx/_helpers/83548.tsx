@@ -20,7 +20,7 @@ function G(t, e, {
   if ((0, __mod_62879.V)(p === e.length, "Both input and output ranges must be the same length", "range-length"), 1 === p) return () => e[0];
   if (2 === p && e[0] === e[1]) return () => e[1];
   let m = t[0] === t[1];
-  t[0] > t[p - 1] && (t = [...t].reverse(), e = [...e].reverse());
+  t[0] > t[p - 1] && (t = t.toReversed(), e = e.toReversed());
   let f = function (t, e, i) {
       let a = [],
         o = i || __mod_47952.W.mix || __mod_93858.j,

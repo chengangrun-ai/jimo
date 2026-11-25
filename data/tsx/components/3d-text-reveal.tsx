@@ -528,7 +528,7 @@ var W,
   },
   ts = function (e) {
     var t = W.utils.snap(e),
-      r = Array.isArray(e) && e.slice(0).sort(function (e, t) {
+      r = Array.isArray(e) && e.toSorted(function (e, t) {
         return e - t;
       });
     return r ? function (e, n, i) {

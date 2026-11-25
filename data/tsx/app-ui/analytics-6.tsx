@@ -1419,7 +1419,7 @@ let tq = e => {
         }(),
         o = (0, React.useMemo)(() => {
           let a = "Sessions" === e ? "sessions" : "revenue",
-            t = [...ew].sort((e, t) => t[a] - e[a]),
+            t = ew.toSorted((e, t) => t[a] - e[a]),
             r = t.reduce((e, t) => e + t[a], 0),
             l = t.map(e => Math.round(e[a] / r * 1e3) / 10),
             n = l.slice(0, -1).reduce((e, a) => e + a, 0);
@@ -2030,7 +2030,7 @@ let tq = e => {
                       let a = ti[o][e],
                         t = D > 0 ? a / D * 100 : 0;
                       return <div className="flex items-center justify-between gap-4"><span className={a8(a9, "flex items-center gap-1.5 whitespace-nowrap")}><td tier={e} inverse={!0} />{tc[e].label}</span><span className="whitespace-nowrap">{a.toLocaleString("en-US")} TB<span className={a8(a9, "ml-1")}>{t.toFixed(1)}%</span></span></div>;
-                    })}<div className="flex items-center justify-between gap-4 pt-1"><span className={a8(a9, "whitespace-nowrap")}>Total</span><span className="whitespace-nowrap">{D.toLocaleString("en-US")} TB</span></div></div></div>}</div><div className="mt-3 flex flex-wrap items-center gap-1">{[...to].reverse().map(e => {
+                    })}<div className="flex items-center justify-between gap-4 pt-1"><span className={a8(a9, "whitespace-nowrap")}>Total</span><span className="whitespace-nowrap">{D.toLocaleString("en-US")} TB</span></div></div></div>}</div><div className="mt-3 flex flex-wrap items-center gap-1">{to.toReversed().map(e => {
                   let a = _[e];
                   return <button type="button" aria-pressed={a} onClick={() => u(a => {
                     let t = {
@@ -2226,10 +2226,10 @@ let tq = e => {
           }, []), [e, a];
         }(),
         d = (0, React.useMemo)(() => tW.filter(a => "All" === e || a.tier === e), [e]),
-        x = (0, React.useMemo)(() => [...d].sort((e, a) => a.acv - e.acv), [d]),
+        x = (0, React.useMemo)(() => d.toSorted((e, a) => a.acv - e.acv), [d]),
         _ = (0, React.useMemo)(() => function (e) {
           if (0 === e.length) return 0;
-          let a = [...e].sort((e, a) => e - a),
+          let a = e.toSorted((e, a) => e - a),
             t = Math.floor(a.length / 2);
           return a.length % 2 ? a[t] : Math.round((a[t - 1] + a[t]) / 2);
         }(d.map(e => e.seats)), [d]),
@@ -2343,7 +2343,7 @@ let tq = e => {
           delta: e.actual - e.quota
         })), []),
         _ = (0, React.useMemo)(() => {
-          let a = [...x].sort((a, t) => "By attainment" === e ? t.pct - a.pct : "By quota" === e ? t.quota - a.quota : a.name.localeCompare(t.name)),
+          let a = x.toSorted((a, t) => "By attainment" === e ? t.pct - a.pct : "By quota" === e ? t.quota - a.quota : a.name.localeCompare(t.name)),
             t = new Map();
           return a.forEach((e, a) => t.set(e.id, a)), t;
         }, [x, e]),

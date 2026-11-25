@@ -432,7 +432,7 @@ let eh = (...e) => e.filter(Boolean).join(" "),
             onScroll: t
           };
         }(),
-        A = (0, React.useMemo)(() => "Oldest" === e ? v : [...v].reverse(), [e]),
+        A = (0, React.useMemo)(() => "Oldest" === e ? v : v.toReversed(), [e]),
         S = v.reduce((e, r) => e + 1 + r.replies.length, 0),
         M = ({
           id: e,

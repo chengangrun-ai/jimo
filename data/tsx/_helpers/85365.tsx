@@ -12,9 +12,9 @@ class n {
     return this._finished;
   }
   updateFinished() {
-    this._finished = new Promise(t => {
-      this.resolve = t;
-    });
+    const { promise, resolve } = Promise.withResolvers();
+    this._finished = promise;
+    this.resolve = resolve;
   }
   notifyFinished() {
     this.resolve();

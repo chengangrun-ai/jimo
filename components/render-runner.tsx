@@ -263,7 +263,7 @@ export function RenderRunner({
         const code = await res.text();
         if (cancelled) return;
 
-        host.innerHTML = '';
+        host.replaceChildren();
         const w = window as any;
         delete w.__RB_COMPONENT__;
 
@@ -366,7 +366,7 @@ export function RenderRunner({
           const nodes = host.querySelectorAll('*').length;
           const bytes = host.innerHTML.length;
           if (nodes > 20000 || bytes > 4 * 1024 * 1024) {
-            host.innerHTML = '';
+            host.replaceChildren();
             setErr('runaway-render');
             return;
           }

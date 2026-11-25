@@ -497,7 +497,7 @@ let eW = (...e) => e.filter(Boolean).join(" "),
     "feedback-4": function () {
       let [e, r] = (0, React.useState)("Top"),
         [a, l] = (0, React.useState)(() => Object.fromEntries(er.map(e => [e.id, e.voted]))),
-        i = (0, React.useMemo)(() => "Shipped" === e ? er.filter(e => "Shipped" === e.status) : "New" === e ? [...er].reverse() : [...er].sort((e, r) => r.votes - e.votes), [e]),
+        i = (0, React.useMemo)(() => "Shipped" === e ? er.filter(e => "Shipped" === e.status) : "New" === e ? er].reverse() : [...er.toSorted((e, r) => r.votes - e.votes), [e]),
         {
           ref: s,
           edges: c,

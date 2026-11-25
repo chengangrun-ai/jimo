@@ -14,16 +14,13 @@ function check(name, pass, detail) {
 }
 
 async function getText(url, timeoutMs = 60000) {
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), timeoutMs);
+  const signal = AbortSignal.timeout(timeoutMs);
   try {
-    const res = await fetch(url, { signal: ctl.signal });
+    const res = await fetch(url, { signal });
     const text = await res.text();
     return { status: res.status, text };
   } catch (e) {
     return { status: 0, text: '', err: String(e.message || e) };
-  } finally {
-    clearTimeout(t);
   }
 }
 
@@ -58,18 +55,15 @@ async function main() {
   // ── 2. 模板下载 ZIP ──
   console.log('\n【模板下载】');
   for (const slug of [slugs[0], slugs[5], slugs[slugs.length - 1]]) {
-    const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 120000);
+    const signal = AbortSignal.timeout(120000);
     try {
-      const res = await fetch(`${BASE}/api/download/template/${slug}`, { signal: ctl.signal });
+      const res = await fetch(`${BASE}/api/download/template/${slug}`, { signal });
       const buf = Buffer.from(await res.arrayBuffer());
       const isZip = buf[0] === 0x50 && buf[1] === 0x4b; // PK
       const sizeMB = (buf.length / 1024 / 1024).toFixed(1);
       check(`下载 ${slug}.zip`, res.status === 200 && isZip && buf.length > 10000, `${sizeMB}MB${isZip ? ' · 有效 ZIP' : ' · 非 ZIP'}`);
     } catch (e) {
       check(`下载 ${slug}.zip`, false, String(e.message || e));
-    } finally {
-      clearTimeout(t);
     }
   }
 

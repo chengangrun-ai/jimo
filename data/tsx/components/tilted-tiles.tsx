@@ -161,7 +161,7 @@ let h = ["https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?q=80&w=50
         let a = [];
         return e > 0 ? f.forEach(([t, n]) => {
           a.push(`rgb(0 0 0 / ${n}) ${(t * e).toFixed(3)}%`);
-        }) : a.push("rgb(0 0 0 / 1) 0%"), t > 0 ? [...f].reverse().forEach(([e, n]) => {
+        }) : a.push("rgb(0 0 0 / 1) 0%"), t > 0 ? f.toReversed().forEach(([e, n]) => {
           a.push(`rgb(0 0 0 / ${n}) ${(100 - e * t).toFixed(3)}%`);
         }) : a.push("rgb(0 0 0 / 1) 100%"), `linear-gradient(to bottom, ${a.join(", ")})`;
       })(E, H), [H, E]);

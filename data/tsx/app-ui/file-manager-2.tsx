@@ -703,7 +703,7 @@ let eQ = (...e) => e.filter(Boolean).join(" "),
           let a = d.trim().toLowerCase();
           a && (e = e.filter(e => e.name.toLowerCase().includes(a)));
           let t = ee.asc ? 1 : -1;
-          return [...e].sort((e, a) => "size" === ee.key ? (e.bytes - a.bytes) * t : "modified" === ee.key ? (e.rank - a.rank) * t : e.name.localeCompare(a.name) * t);
+          return e.toSorted((e, a) => "size" === ee.key ? (e.bytes - a.bytes) * t : "modified" === ee.key ? (e.rank - a.rank) * t : e.name.localeCompare(a.name) * t);
         }, [r, s, d, ee, er]),
         en = el.map(e => e.id),
         ei = en.length > 0 && en.every(e => b.includes(e)),
@@ -823,7 +823,7 @@ let eQ = (...e) => e.filter(Boolean).join(" "),
         m = h ? [...ef, h.name] : ef,
         k = (0, React.useMemo)(() => {
           let a = ej.find(e => e.label === c)?.kind ?? null;
-          return [...e.filter(e => (null === r || e.folder === r) && (null === a || e.kind === a))].sort((e, a) => e.name.localeCompare(a.name) * (_ ? 1 : -1));
+          return e.filter(e => (null === r || e.folder === r) && (null === a || e.kind === a)).toSorted((e, a) => e.name.localeCompare(a.name) * (_ ? 1 : -1));
         }, [e, r, c, _]),
         v = null === r ? eg.length : 0,
         f = k.reduce((e, a) => e + a.bytes, 0),
